@@ -21,3 +21,58 @@ from sklearn.metrics import confusion_matrix, classification_report
 from sklearn.metrics import precision_score, recall_score, f1_score
 from sklearn.metrics import RocCurveDisplay
 
+df = pd.read_csv("https://raw.githubusercontent.com/mrdbourke/zero-to-mastery-ml/master/data/heart-disease.csv")
+print(df.shape)
+print(df.head())
+print(df.tail())
+
+# So that the variables are understood:
+# Sex: 0 = Female, 1 = Male
+# Chest Pain (CP): 0 = Typical Angina, 1 = Atypical Angina, 2 = Non-Agnial Pain, 3 = Asymptomatic
+# Fasting Blood Sugar (fbs): 0 = False, 1 = True (determines if it's over 120mg/dl (milligrams per deciliter))
+# Resting Electrocardiographic: 0 = Nothing, 1 = ST-T Wave Abnormality, 2 = Left ventricular hypertrophy
+# Exang (Exercised induced angina): 0 = No, 1 = Yes
+# Slope: Peak exercise ST segment: 0 = Unsloping, 1 = Flatsloping, 2 = Downsloping
+# Ca: Num. of major vessels: 0,1,2,3
+# Thal: Thalium stress result: 1 | 3 = Normal, 6 = Fixed Defect, 7 = Reversible Defect
+
+print("0 = Female, 1 = Male")
+print(round(df.sex.value_counts(normalize=True) * 100, 2)) # Showcase the results of the columns in a percentage (%) for simplicity.
+
+# Create a plot
+pd.crosstab(df.target, df.sex).plot(kind="bar", figsize=(10,6), color=["salmon", "lightblue"])
+
+# Add some attributes to it
+plt.title("Heart Disease Frequency vs Sex")
+plt.xlabel("0 = No Disease, 1 = Disease")
+plt.ylabel("Amount")
+plt.legend(["Female", "Male"])
+plt.xticks(rotation=0); # keep the labels on the x-axis vertical
+
+################
+# Analysis of Heart Disease between the variables Age and Max Heart Rate
+################
+
+plt.figure(figsize=(10,6))
+
+# Positive Data
+plt.scatter(df.age[df.target==1], 
+            df.thalach[df.target==1], 
+            c="salmon") # define it as a scatter figure
+
+# Negative Data
+plt.scatter(df.age[df.target==0], 
+            df.thalach[df.target==0], 
+            c="lightblue") # axis always come as (x, y)
+
+# Add necessary information to the plot for readability.
+plt.title("Heart Disease in function of Age and Max Heart Rate")
+plt.xlabel("Age")
+plt.legend(["Disease", "No Disease"])
+plt.ylabel("Max Heart Rate");
+plt.show()
+
+df.age.plot.hist();
+plt.show()
+
+print(pd.crosstab(index=df.cp, columns=df.target))
